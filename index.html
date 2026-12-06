@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#4b3024">
+    <meta name="description" content="Scholarship Eligibility Checker student application portal.">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="apple-touch-icon" href="icons/icon-192.png">
+    <title>Scholarship Eligibility Checker</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- OPENING SCREEN -->
+<div id="introScreen" class="intro-screen">
+    <div class="intro-content">
+        <div id="introLantern" class="intro-lantern">🏮</div>
+        <h1>SCHOLARSHIP<br>ELIGIBILITY CHECKER</h1>
+        <p>Lighting the Path to Education</p>
+        <button id="startButton" onclick="startSystem()">TAP TO START</button>
+        <p id="loadingText" class="loading-text"></p>
+    </div>
+</div>
+
+<!-- MAIN APPLICATION -->
+<div id="mainApp" class="main-app hidden">
+
+    <header class="top-header">
+        <div class="brand">
+            <span class="brand-icon">🏮</span>
+            <div>
+                <h1>SCHOLARSHIP ELIGIBILITY CHECKER</h1>
+                <small>Student Application Portal</small>
+            </div>
+        </div>
+        <div class="header-actions">
+            <div class="header-info">
+                <span class="header-label">LINGAYEN CAMPUS</span>
+                <div class="date-time-display" aria-live="off">
+                    <span id="currentDate">Loading date...</span>
+                    <strong id="currentTime">--:--:--</strong>
+                </div>
+            </div>
+            <button type="button" id="installAppButton" class="install-app-btn" hidden>⬇ INSTALL APP</button>
+        </div>
+    </header>
+
+    <div class="layout">
+
+        <aside class="sidebar">
+            <p class="menu-label">MAIN MENU</p>
+            <button class="active" onclick="showSection('dashboard')">Dashboard</button>
+            <button onclick="showSection('registration')">Add Applicant</button>
+            <button onclick="showSection('records')">Applicant Records</button>
+            <button onclick="showSection('ranking')">Candidate Ranking</button>
+            <button onclick="showSection('reports')">Reports</button>
+        </aside>
+
+        <main class="content">
+
+            <!-- DASHBOARD -->
+            <section id="dashboard" class="section active">
+                <h2>Dashboard</h2>
+                <p class="subtitle">Scholarship application overview</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Total Applicants</span>
+                        <h3 id="totalApplicants">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <span>Eligible</span>
+                        <h3 id="eligibleCount">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <span>Not Eligible</span>
+                        <h3 id="notEligibleCount">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <span>Pending</span>
+                        <h3 id="pendingCount">0</h3>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Welcome!</h3>
+                    <p>
+                        Manage scholarship applications, evaluate student
+                        eligibility, and view applicant records in one place.
+                    </p>
+                </div>
+
+                <div class="panel">
+                    <h3>Minimum Grade Requirements</h3>
+                    <div class="grade-list">
+                        <p>Academic Scholarship <strong>95%</strong></p>
+                        <p>Merit Scholarship <strong>90%</strong></p>
+                        <p>General Scholarship <strong>85%</strong></p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- REGISTRATION -->
+            <section id="registration" class="section">
+                <h2 id="formTitle">Applicant Registration</h2>
+                <p class="subtitle">Enter the student's information</p>
+
+                <form id="applicantForm">
+                    <input type="hidden" id="editIndex" value="-1">
+
+                    <div class="form-grid">
+
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="fullname" required
+                                   placeholder="Enter full name">
+                        </div>
+
+                        <div class="form-group">
+                            <label>Student ID</label>
+                            <input type="text" id="studentId"
+                                   placeholder="26-LN-0000"
+                                   pattern="26-LN-[0-9]{4}"
+                                   maxlength="10" required>
+                            <small>Format: 26-LN-0000</small>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Program / Course</label>
+                            <select id="course" required>
+                                <option value="">Select Program</option>
+                                <option>BS Computer Science</option>
+                                <option>BS Information Technology</option>
+                                <option>BS Hospitality Management</option>
+                                <option>BS Tourism</option>
+                                <option>BS Nutrition and Dietetics</option>
+                                <option>BS Social Work</option>
+                                <option>BS Business Administration</option>
+                                <option>BS Mathematics</option>
+                                <option>Bachelor of Industrial Technology</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group" id="majorGroup" style="display:none;">
+                            <label>Major / Specialization</label>
+                            <select id="major">
+                                <option value="">Select Major</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Scholarship Category</label>
+                            <select id="category" required>
+                                <option value="">Choose Scholarship</option>
+                                <option value="Academic Scholarship">Academic Scholarship</option>
+                                <option value="Merit Scholarship">Merit Scholarship</option>
+                                <option value="General Scholarship">General Scholarship</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>General Average (%)</label>
+                            <input type="number" id="average" min="0" max="100"
+                                   step="0.01" required placeholder="e.g. 95">
+                        </div>
+                    </div>
+
+                    <div class="requirements-box">
+                        <h3>Scholarship Requirements</h3>
+                        <p class="hint">
+                            Select Yes or No for each requirement.
+                            Requirements depend on the selected category.
+                        </p>
+                        <div id="requirementsArea">
+                            <p class="empty-message">
+                                Choose a scholarship category to see its requirements.
+                            </p>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="submit" class="primary-btn" id="submitButton">
+                            Evaluate Application
+                        </button>
+                        <button type="reset" class="secondary-btn"
+                                onclick="resetForm()">Clear Form</button>
+                    </div>
+                </form>
+
+                <div id="successNotification" class="success-notification hidden" role="status" aria-live="polite"></div>
+                <div id="resultBox" class="result-box hidden"></div>
+            </section>
+
+            <!-- RECORDS -->
+            <section id="records" class="section">
+                <h2>Applicant Records</h2>
+                <p class="subtitle">View and manage registered applicants</p>
+
+                <div class="toolbar">
+                    <input type="search" id="searchInput"
+                           placeholder="Search name or Student ID..."
+                           oninput="renderRecords()">
+                    <select id="filterStatus" onchange="renderRecords()">
+                        <option value="All">All Eligibility</option>
+                        <option value="Eligible">Eligible</option>
+                        <option value="Not Eligible">Not Eligible</option>
+                    </select>
+                </div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Student ID</th>
+                                <th>Applicant Name</th>
+                                <th>Course</th>
+                                <th>Category</th>
+                                <th>Average</th>
+                                <th>Result</th>
+                                <th>Submitted At</th>
+                                <th>Status</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="recordsBody">
+                            <tr><td colspan="9">No applicant records yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- RANKING -->
+            <section id="ranking" class="section">
+                <h2>Candidate Ranking</h2>
+                <p class="subtitle">Applicants ranked separately by scholarship category</p>
+
+                <div class="ranking-tabs" role="tablist" aria-label="Scholarship categories">
+                    <button type="button" class="ranking-tab active" data-category="Academic Scholarship" onclick="renderRanking('Academic Scholarship')">Academic Scholarship</button>
+                    <button type="button" class="ranking-tab" data-category="Merit Scholarship" onclick="renderRanking('Merit Scholarship')">Merit Scholarship</button>
+                    <button type="button" class="ranking-tab" data-category="General Scholarship" onclick="renderRanking('General Scholarship')">General Scholarship</button>
+                </div>
+
+                <div class="ranking-summary" id="rankingSummary">Academic Scholarship · Minimum average: 95%</div>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>Student ID</th>
+                                <th>Applicant Name</th>
+                                <th>Average</th>
+                            </tr>
+                        </thead>
+                        <tbody id="rankingBody">
+                            <tr><td colspan="4">No eligible applicants in this category yet.</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- REPORTS -->
+            <section id="reports" class="section">
+                <h2>Reports</h2>
+                <p class="subtitle">Scholarship application summary</p>
+
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <span>Total Applicants</span>
+                        <h3 id="reportTotal">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <span>Eligible</span>
+                        <h3 id="reportEligible">0</h3>
+                    </div>
+                    <div class="stat-card">
+                        <span>Not Eligible</span>
+                        <h3 id="reportNotEligible">0</h3>
+                    </div>
+                </div>
+
+                <div class="panel">
+                    <h3>Unmet Requirements Report</h3>
+                    <div id="unmetReport">
+                        <p>No applicant records available.</p>
+                    </div>
+                </div>
+            </section>
+
+        </main>
+    </div>
+
+    <footer>
+        <span>🏮 SCHOLARSHIP ELIGIBILITY CHECKER</span>
+        <small>Lighting the Path to Education</small>
+    </footer>
+</div>
+
+<!-- APPLICANT DETAILS MODAL -->
+<div id="detailsModal" class="modal hidden">
+    <div class="modal-content">
+        <button class="close-btn" onclick="closeDetails()">×</button>
+        <h2>Applicant Details</h2>
+        <div id="detailsContent"></div>
+    </div>
+</div>
+
+<script src="script.js"></script>
+<script>
+if ("serviceWorker" in navigator) {
+    window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./service-worker.js")
+            .catch(error => console.log("Service worker registration failed:", error));
+    });
+}
+</script>
+</body>
+</html>
